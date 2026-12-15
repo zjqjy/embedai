@@ -78,6 +78,53 @@
       gap: 2rem;
       padding: 3rem 0;
     }
+    /* S5-E 捉迷藏：小猫躲在插画左下角，opacity 压到贴地，点中才算找到 */
+    .stage { position: relative; }
+    .hide-cat {
+      position: absolute;
+      right: 44%;
+      bottom: 2%;
+      width: 44px;
+      border: none;
+      background: none;
+      padding: 0;
+      cursor: default !important;
+      opacity: 0.14;
+      transform: rotate(-18deg) scaleX(-1);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 0;
+    }
+    .hide-cat img { width: 100%; display: block; pointer-events: none; }
+    .hide-cat.is-found {
+      opacity: 1;
+      transform: rotate(0deg) scaleX(-1) scale(1.25);
+      cursor: pointer !important;
+      z-index: 2;
+    }
+    .hide-cat-tip {
+      position: absolute;
+      left: 58%;
+      bottom: 14%;
+      transform: translateX(-50%);
+      font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+      font-size: 0.66rem;
+      color: var(--ink);
+      background: var(--accent-tint);
+      border: 1px solid var(--line-strong);
+      padding: 0.3rem 0.7rem;
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 3;
+      animation: tip-in 0.25s ease;
+    }
+    @keyframes tip-in {
+      from { opacity: 0; transform: translateX(-50%) translateY(6px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+    @media (max-width: 820px) {
+      .hide-cat { right: auto; left: 6%; bottom: 0; }
+      .hide-cat-tip { left: 50%; }
+    }
     .code {
       font-family: 'Plus Jakarta Sans', 'PingFang SC', sans-serif;
       font-size: clamp(5rem, 14vw, 11rem);
@@ -158,11 +205,33 @@
         <a class="btn" href="/">回首页 <span class="arrow">→</span></a>
       </div>
       <img class="art" src="/img/site/scene-litter.png" alt="小猫怀疑地看着自动猫砂盆" data-pet>
+      <button class="hide-cat" id="hide-cat" type="button" data-pet aria-label="角落里似乎有什么东西">
+        <img src="/img/site/emoji-confused.png" alt="">
+      </button>
     </div>
     <div class="foot">© 2026 阿程 · embedai.top</div><a class="beian" href="https://beian.miit.gov.cn" target="_blank" rel="noopener nofollow">闽ICP备2026045373号</a>
   </div>
   <script defer src="/script.js" data-website-id="1862814a-3991-4713-8a07-5466c0fb1861"></script>
   <script src="/js/site.js"></script>
-  <script src="/js/cat-widget.js"></script>
+  <script src="/js/cat-widget.js?v=20261114a"></script>
+  <script src="/js/cat-terminal.js?v=20261114a"></script>
+  <script>
+    // S5-E 捉迷藏：点中躲着的猫 → 变脸 + 提示条；爱心与计数由 data-pet 通道完成
+    (function () {
+      var el = document.getElementById('hide-cat');
+      if (!el) return;
+      el.addEventListener('click', function () {
+        if (el.classList.contains('is-found')) return;
+        el.classList.add('is-found');
+        el.setAttribute('aria-label', '被找到的小猫');
+        el.querySelector('img').src = '/img/site/emoji-happy.png';
+        var tip = document.createElement('div');
+        tip.className = 'hide-cat-tip';
+        tip.textContent = '喵！被你找到了（摸猫 +1）';
+        el.parentElement.appendChild(tip);
+        setTimeout(function () { tip.remove(); }, 2800);
+      });
+    })();
+  </script>
 </body>
 </html>

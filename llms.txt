@@ -1,0 +1,23 @@
+# EmbedAI — 嵌入式 × AI 技术笔记
+
+> 阿程的嵌入式工程师个人博客：STM32/ESP32 实战、AI 辅助嵌入式开发工作流、踩坑实录。所有内容为真实项目复现。
+
+## 主要页面
+
+- [首页](https://embedai.top/): 最新文章与站点概览
+- [工程笔记](https://embedai.top/notes/): 全部技术文章
+- [工具箱](https://embedai.top/tools/): 嵌入式开发工具清单与网盘下载
+- [关于](https://embedai.top/about/): 博主介绍
+
+## 代表文章
+
+- [嵌入式 AI 开发环境 · 四层工作流](https://embedai.top/2026/08/16/embedded-ai-dev-env/): Claude Code + 嵌入式开发的完整工作流
+- [AI 写嵌入式驱动靠谱吗](https://embedai.top/2026/11/08/esp32-lcd-ai-driver/): AI 三步点亮 LCD 触摸屏实录
+- [ego lite 安装与上手教程](https://embedai.top/2026/11/08/ego-browser-tutorial/): 给 AI 配一个能记住登录的浏览器
+- [EM-SKILL 安装教程](https://embedai.top/2026/05/01/em-skill-install/): 嵌入式项目开发管家
+- [Claude Code 一键安装包](https://embedai.top/2026/05/31/claude-code-oneclick-install/): Windows 下免配置安装
+
+## 联系
+
+- B站/小红书/抖音: 阿程的碎碎念
+- 邮箱: embedai@main

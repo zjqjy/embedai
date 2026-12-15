@@ -1,0 +1,38 @@
+# LCD 点亮全流程串口日志
+# 依据第 5 期《AI 三步点亮一块 LCD 触摸屏》的流程复原的示例日志（非逐行实录）
+# 硬件：ESP32 + SPI 屏转接板（显示走 SPI，触摸走 I2C）· 14 线 · 3V3 供电
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+I (27) boot: ESP-IDF v5.2.1 2nd stage bootloader
+I (28) boot: compile time 20:41:07
+I (31) boot: chip revision: v0.3
+I (34) boot.esp32: Spiram: SPI RAM not found
+I (41) boot: partition table: nvs / phy / factory(app)
+I (58) boot: loading app at 0x00010000...
+I (92) cpu_start: Starting scheduler
+I (148) gpio: GPIO[5]| IntrDis, Mode:In/Out, PullUp:1
+I (161) spi: SPI2 (HSPI) host ready, dma=1
+I (173) lcd_panel: esp_lcd panel init
+I (180) lcd: panel SPI @ 40MHz, 240x320, swap_xy=0 mirror=1
+I (203) lcd: send init sequence: 11 cmds, 128 bytes
+I (216) lcd: backlight on (duty 80%)
+I (224) i2c_master: port0 @ 400kHz, sda/scl per wiring diagram (14 线核对通过)
+I (233) touch: probing touch controller @ 0x38 ... ACK
+I (241) touch: int pin ready, 1-point mode
+I (250) lvgl: tick period 30ms, task prio 4
+I (262) lvgl: draw buf 240x40 x2 (SPI dma)
+I (275) lvgl: display registered, flush cb bound to panel
+I (288) font: GB2312 subset loaded, 2148 glyphs
+I (301) ui: build screen: header / chat bubbles / buttons
+W (317) font: missing glyph -> fallback box drawn
+W (320) font: missing glyph -> fallback box drawn
+I (335) ui: first frame flushed (182ms), fps=29
+I (640) ui: bubble text set: 阿程的碎碎念
+W (644) font: missing glyph remains: 2 chars — AI 自检发现气泡里有方框
+I (662) selfcheck: headless page render -> glyph diff
+I (684) font: regen GB2312 subset (+2 glyphs), flashing... ok 完成
+I (701) font: reload, glyph table 2150
+I (715) ui: re-render bubbles
+I (728) ui: frame ok, no missing glyph, fps=29
+I (760) touch: tap (118,203) -> btn pressed
+I (775) ui: bubble text set: 你好，我是搭子
+I (790) loop: heap=187KB, min=165KB, all good 完成

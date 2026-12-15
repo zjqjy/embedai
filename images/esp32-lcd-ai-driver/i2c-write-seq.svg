@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 122" role="img" aria-label="I2C 写事务时序示意：START、地址 0x38 加写位、ACK、STOP">
+  <style>
+    .trace { fill: none; stroke: rgba(56,46,20,.78); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round;
+      stroke-dasharray: 100; stroke-dashoffset: 100; animation: draw 1.4s ease forwards; }
+    .lbl { font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 10px;
+      fill: rgba(56,46,20,.55); opacity: 0; animation: fadein .4s ease forwards; }
+    .grp { font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 11px;
+      fill: rgba(56,46,20,.78); opacity: 0; animation: fadein .4s ease forwards; }
+    .sig { font-family: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 10px;
+      fill: rgba(56,46,20,.8); font-weight: 700; }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
+    @keyframes fadein { to { opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) {
+      .trace { animation: none; stroke-dashoffset: 0; }
+      .lbl, .grp { animation: none; opacity: 1; }
+    }
+  </style>
+  <!-- 组标签 -->
+  <text class="grp" x="272" y="14" text-anchor="middle" style="animation-delay:.1s">从机地址 0x38 + 写</text>
+  <!-- 信号名 -->
+  <text class="sig" x="6" y="32">SCL</text>
+  <text class="sig" x="6" y="88">SDA</text>
+  <!-- SCL：空闲高 → 位脉冲×7 → ACK 脉冲 → STOP 空闲高 -->
+  <path class="trace" pathLength="100" d="M30,28 H80 V44 H92 V28 H123 V44 H135 V44 H147 V28 H178 V44 H190 V44 H202 V28 H233 V44 H245 V44 H257 V28 H288 V44 H300 V44 H312 V28 H343 V44 H355 V44 H367 V28 H398 V44 H410 V44 H422 V28 H453 V44 H465 V44 H477 V28 H508 V44 H520 V28 H580"/>
+  <!-- SDA：高 → START 下降 → 0,1,1,1,0,0,0 → ACK 低 → STOP 上升 -->
+  <path class="trace" pathLength="100" style="animation-delay:.25s" d="M30,84 H65 V100 H141 V84 H306 V100 H520 V84 H580"/>
+  <!-- 标签 -->
+  <text class="lbl" x="65" y="115" text-anchor="middle" style="animation-delay:.5s">START</text>
+  <text class="lbl" x="107" y="115" text-anchor="middle" style="animation-delay:.7s">0</text>
+  <text class="lbl" x="162" y="115" text-anchor="middle" style="animation-delay:.8s">1</text>
+  <text class="lbl" x="217" y="115" text-anchor="middle" style="animation-delay:.9s">1</text>
+  <text class="lbl" x="272" y="115" text-anchor="middle" style="animation-delay:1s">1</text>
+  <text class="lbl" x="327" y="115" text-anchor="middle" style="animation-delay:1.1s">0</text>
+  <text class="lbl" x="382" y="115" text-anchor="middle" style="animation-delay:1.2s">0</text>
+  <text class="lbl" x="437" y="115" text-anchor="middle" style="animation-delay:1.3s">0</text>
+  <text class="lbl" x="492" y="115" text-anchor="middle" style="animation-delay:1.45s">ACK</text>
+  <text class="lbl" x="537" y="115" text-anchor="middle" style="animation-delay:1.6s">STOP</text>
+</svg>

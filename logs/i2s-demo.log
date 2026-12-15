@@ -1,0 +1,26 @@
+# 桌面搭子会响会听串口日志
+# 依据第 4 期《让 AI 给桌面搭子装上耳朵和嘴巴》的流程复原的示例日志（非逐行实录）
+# 硬件：ESP32 + MAX98357（I2S 功放喇叭）+ INMP441（I2S 数字麦克风）· 音频 16kHz/16bit/单声道
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+I (27) boot: ESP-IDF v5.2.1 2nd stage bootloader
+I (58) boot: loading app at 0x00010000...
+I (96) cpu_start: Starting scheduler
+I (150) i2s_std: tx channel init: std Philips, 16kHz, 16-bit, mono
+I (163) i2s_std: bclk=GPIO12 ws=GPIO13 dout=GPIO14, mclk=unused (MAX98357 不需要 MCLK)
+I (172) i2s_std: tx enabled, slot mono -> 硬件自动复制左右声道
+W (180) pop_guard: clock running, wait 250ms before SD high (防爆音)
+I (435) amp: SD -> high, gain 9dB
+I (444) i2s_std: rx channel init: 32-bit slot, 16kHz, 共享 BCLK/WS
+I (453) mic: INMP441 L/R -> GND (左槽), 取 int32 高 16 位
+I (466) lvgl: ui reuse (屏幕触摸沿用上一期)
+I (478) fs: track qifengle_chorus.wav loaded (16s, 16kHz mono)
+I (492) btn: long-press detected (820ms) -> play
+I (500) i2s: dma tx started, underrun=0
+I (513) player: playing 《起风了》高潮段
+I (705) btn: long-press again -> stop, 待机
+I (748) btn: single press -> record, ui timer on
+I (756) mic: recording 16kHz/16bit/mono ... 3s
+I (772) mic: read int32 raw, >>16 保符号, rms peak ok
+I (790) btn: single press -> stop & replay
+I (803) player: playback recorded clip through MAX98357
+I (820) health: no brownout, no pop — 四条交互一次全过 完成
